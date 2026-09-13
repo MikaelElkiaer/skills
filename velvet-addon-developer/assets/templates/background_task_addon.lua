@@ -49,15 +49,15 @@ function M.exec_command(cmd, opts)
   
   while true do
     -- Wait until the process issues output or finishes
-    local reg, res = async.wait('process.output', 'process.exited')
+    local reg, res = async.wait('process_output', 'process_exited')
     
-    if res.name == 'process.output' and res.data.id == pid then
+    if res.event == 'process_output' and res.data.id == pid then
       if res.data.channel == 'stdout' then
         table.insert(stdout, res.data.output)
       elseif res.data.channel == 'stderr' then
         table.insert(stderr, res.data.output)
       end
-    elseif res.name == 'process.exited' and res.data.id == pid then
+    elseif res.event == 'process_exited' and res.data.id == pid then
       local code = res.data.exit_code
       
       -- Update statistics

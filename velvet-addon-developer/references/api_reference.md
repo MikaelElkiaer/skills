@@ -218,35 +218,35 @@ Subscribe to these events using `vv.events.create_group(name, clear)`. Note that
 * **Trigger:** A key was pressed globally.
 * **Args:** `velvet.api.window.key_event`
 
-### `window.created` (maps to `window_created`)
+### `window_created` (maps to `window_created`)
 * **Trigger:** A new window was spawned.
 * **Args:** `{ win_id = integer }`
 
-### `window.closed` (maps to `window_closed`)
+### `window_closed` (maps to `window_closed`)
 * **Trigger:** A window was closed and destroyed.
 * **Args:** `{ win_id = integer }`
 
-### `window.output` (maps to `window_output`)
+### `window_output` (maps to `window_output`)
 * **Trigger:** A process-backed window received stdout/stderr output.
 * **Args:** `{ win_id = integer }`
 
-### `window.resized` (maps to `window_resized`)
+### `window_resized` (maps to `window_resized`)
 * **Trigger:** A window was resized.
 * **Args:** `{ win_id = integer, old_size = velvet.api.rect, new_size = velvet.api.rect }`
 
-### `window.focus_changed` (maps to `window_focus_changed`)
+### `window_focus_changed` (maps to `window_focus_changed`)
 * **Trigger:** Focus transitioned to a different window.
 * **Args:** `{ old_focus = integer, new_focus = integer }`
 
-### `screen.resized` (maps to `screen_resized`)
+### `screen_resized` (maps to `screen_resized`)
 * **Trigger:** The host terminal resized.
 * **Args:** `{ old_size = velvet.api.screen.geometry, new_size = velvet.api.screen.geometry }`
 
-### `process.output` (maps to `process_output`)
+### `process_output` (maps to `process_output`)
 * **Trigger:** A background process (spawned via `process_spawn`) generated stdout or stderr data.
 * **Args:** `{ id = integer, output = string, channel = 'stdout'|'stderr' }`
 
-### `process.exited` (maps to `process_exited`)
+### `process_exited` (maps to `process_exited`)
 * **Trigger:** A background process finished executing.
 * **Args:** `{ id = integer, exit_code = integer }`
 

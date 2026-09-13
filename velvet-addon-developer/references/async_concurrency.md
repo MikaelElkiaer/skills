@@ -35,18 +35,18 @@ end)
 * `reg, result = vv.async.wait(event1, event2, ..., timeout_ms)`
 
 ### Parameters
-* **Events:** String names of Velvet events (e.g., `'screen.resized'`, `'process.output'`, `'window.closed'`).
+* **Events:** String names of Velvet events (e.g., `'screen_resized'`, `'process_output'`, `'window_closed'`).
 * **Timeout:** Optional integer (in milliseconds). If specified, the coroutine will wake up automatically when the timeout expires.
 
 ### Return Values
 * `reg`: The specific event or object that woke the coroutine, or `nil` on timeout.
-* `result`: A table containing `{ name = event_name, data = event_args }`, or the string `'timeout'` on timeout.
+* `result`: A table containing `{ event = event_name, data = event_args }`, or the string `'timeout'` on timeout.
 
 ### Usage Example
 ```lua
 async.run(function()
   -- Wait up to 5 seconds or until a window is closed
-  local reg, res = async.wait('window.closed', 5000)
+  local reg, res = async.wait('window_closed', 5000)
   
   if res == 'timeout' then
     vv.log("No window was closed during the last 5 seconds.", 'info')
